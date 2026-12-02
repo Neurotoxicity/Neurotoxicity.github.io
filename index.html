@@ -626,9 +626,12 @@ from {
         <!--blog button redundant given theres a blogfeed scroll riught under it. props button hidden cuz that section is totally empty rn-->
         <!--<button class="button-three" onClick="buttonchoice(4)" style="background-image:url('logos/button icons/props.png'); background-size:cover;"></button>
          <button class="button-three" onClick="buttonchoice(6)" style="background-image:url('logos/button icons/blog.png'); background-size:cover;"></button>-->
-
-        <button class="button-three" onClick="buttonchoice(7)" style = "width:16.2vh; background-image:url('logos/button icons/contact.png'); background-size:cover" ></button> 
+        
+        <button class="button-three" onClick="buttonchoice(7)" style = "width:16.2vh; background-image:url('logos/button icons/contact.png'); background-size:cover" ></button>
+        
         </div>
+        
+        <div style="width:80%; margin-left: 10%; margin-right: 10%; display:flex; justify-content: right; flex-direction: row; flex-wrap:wrap;"><button class="button-three" onClick="buttonchoice(8)" style = "width:16.2vh; height:4vh;"><img style="width:100%; height:100%" src="logos/button icons/rates.png"></button></div>
 
         <div class=center>Latest Updates</div>
         <div class = "blogpostslist" id="bloglist"></div><br><br>
@@ -727,14 +730,14 @@ from {
 
 
       <div class = "blogwrap" id="blogwrap">
-        <div class = "blogviewmiddle">
+        <div class = "blogviewmiddle" id="blogviewmiddle">
           <!--<embed src="blog/1.txt" id="bloghere" style="overflow-y: scroll; -ms-overflow-style: none; white-space: pre; scrollbar-width: none;height: 100%; width: 90.00%; margin-left:5%"> -->
 
           <div id="bloghere" style="overflow-y:scroll; word-break: break-word; white-space: pre-wrap; scrollbar-width: none;height: 100%; width: 80.00%; margin-left:10%">
             <div style= "margin-top: 40%"> <br></div></div>
           
         </div>
-        <div class = "blogviewright">
+        <div class = "blogviewright" id="blogviewright">
           <div style ="margin-left:1%; font-size: 10vw;">Blog</div>
            <div id="bloglist2" style="overflow-y:scroll; word-break: break-all; -ms-overflow-style: none; white-space: pre-wrap; scrollbar-width: none;height: 100%; width: 80.00%; margin-left:5%"></div>
 
@@ -750,6 +753,23 @@ from {
             fai: https://store.steampowered.com/app/1622230/Meanderer/ or https://x.com/TheFaiao idk
  -->
           </div>
+        </div>
+
+      </div>
+
+
+      <div class = "blogwrap" id="T&Cwrap">
+        <div class = "blogviewmiddle" id="termsviewmiddle">
+          <!--<embed src="blog/1.txt" id="bloghere" style="overflow-y: scroll; -ms-overflow-style: none; white-space: pre; scrollbar-width: none;height: 100%; width: 90.00%; margin-left:5%"> -->
+
+          <div id="termshere" style="overflow-y:scroll; word-break: break-word; white-space: pre-wrap; scrollbar-width: none;height: 100%; width: 80.00%; margin-left:10%">
+            <div style= "margin-top: 40%"><br></div>
+          </div>
+          
+        </div>
+        <div class = "blogviewright" id="termsviewright">
+          <div style ="margin-left:1%; font-size: 8vw; line-height:80%;">Rates + T&Cs</div>
+           
         </div>
 
       </div>
@@ -834,9 +854,31 @@ $(window).on('load', function(){
     //makes the content space on aboutpage way taller if youre on phone
     (document.getElementById("aboutpagetop")).style.height = "0vh";
     (document.getElementById("aboutpagemiddle")).style.height = "70vh";
+    (document.getElementById("blogviewright")).style.display = "none";
+    (document.getElementById("blogviewmiddle")).style.width = "80vw";
+    (document.getElementById("blogviewmiddle")).style.flex = "0 0 80vw";
+
+    (document.getElementById("termsviewright")).style.display = "none";
+    (document.getElementById("termsviewmiddle")).style.width = "80vw";
+    (document.getElementById("termsviewmiddle")).style.flex = "0 0 80vw";
+
+
     if(window.innerHeight < window.innerWidth){
         (document.getElementById("aboutpagemiddle")).style.height = "30vh";
-        (document.getElementById("aboutpagetop")).style.height = "45vh";}
+        (document.getElementById("aboutpagetop")).style.height = "45vh";
+      
+      (document.getElementById("blogviewright")).style.display = "block";
+    (document.getElementById("blogviewmiddle")).style.width = "50vw";
+    (document.getElementById("blogviewmiddle")).style.flex = "0 0 50vw";
+
+    (document.getElementById("termsviewright")).style.display = "block";
+    (document.getElementById("termsviewmiddle")).style.width = "50vw";
+    (document.getElementById("termsviewmiddle")).style.flex = "0 0 50vw";
+  
+  }
+
+        
+        
 
 
     $.get("logos/ascii1.txt", function(data){
@@ -874,9 +916,12 @@ $(window).on('load', function(){
         });
         }
 
-      
+      $.get("public/terms.txt", function(date){
+        $("#termshere").append(data);
+      });
+
         //linking specific bits of the site code
-        console.log("location hash: " + window.location.hash);
+        //console.log("location hash: " + window.location.hash);
         if (window.location.hash !== ""){
         
 
@@ -884,8 +929,8 @@ $(window).on('load', function(){
         let linked = window.location.hash;
         let linked2 = linked.charAt(linked.length - 1);
         let linked3 = linked.charAt(1);
-          console.log( "location hash last char: " + linked3);
-          console.log("location hash first char: " + linked2);
+          //console.log( "location hash last char: " + linked3);
+          //console.log("location hash first char: " + linked2);
         buttonchoice(linked3)
 
         if (linked.length == 3){
@@ -1049,7 +1094,7 @@ function buttonchoice(choice){
     prestochango(choice);
     return
   }
-  const buttonoptions = ["Illustration", "Character_Art", "Environment_Art", "Prop_Art", "Pixel_Art", "blog", "about"];
+  const buttonoptions = ["Illustration", "Character_Art", "Environment_Art", "Prop_Art", "Pixel_Art", "blog", "about", "rates"];
 let youclicked = buttonoptions[choice-1];
 prestochango(youclicked);
 current = youclicked;
@@ -1069,6 +1114,8 @@ location.hash = choice;
         I.style.display = "none";
         var J = document.getElementById("galleryfullsizewrap");
         J.style.display = "none";
+        var m = document.getElementById("T&Cwrap");
+        m.style.display = "none";
         var t = document.getElementById("asciidiv");
         t.style.display = "flex";
          $.get("logos/ascii2.txt", function(data){
@@ -1084,6 +1131,8 @@ location.hash = choice;
         J.style.display = "none";
         var t = document.getElementById("asciidiv");
         t.style.display = "none";
+        var m = document.getElementById("T&Cwrap");
+        m.style.display = "none";
         var I = document.getElementById("aboutwrap");
         I.style.display = "block";
 
@@ -1098,22 +1147,25 @@ location.hash = choice;
 
         var t = document.getElementById("asciidiv");
         t.style.display = "none";
+        var m = document.getElementById("T&Cwrap");
+        m.style.display = "none";
         var I = document.getElementById("blogwrap");
-        I.style.display = "flex";
+        I.style.display = "flex";}
+    
+        else if (chose==="rates"){ 
+        var T = document.getElementById("gallerywrap");
+        T.style.display = "none";
+        var H = document.getElementById("aboutwrap");
+        H.style.display = "none";
+        var J = document.getElementById("galleryfullsizewrap");
+        J.style.display = "none";
 
-         
-       
-         
-
-        
-
-       
-        
-
-
-        
-
-    }
+        var t = document.getElementById("asciidiv");
+        t.style.display = "none";
+        var I = document.getElementById("blogwrap");
+        I.style.display = "none";
+        var m = document.getElementById("T&Cwrap");
+        m.style.display = "flex";}
     
   
     else{
@@ -1127,6 +1179,8 @@ location.hash = choice;
         J.style.display = "none";
         var t = document.getElementById("asciidiv");
         t.style.display = "none";
+        var m = document.getElementById("T&Cwrap");
+        m.style.display = "none";
 
         document.getElementById("gallerytitle").innerText = chose
 
